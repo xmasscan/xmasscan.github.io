@@ -1,0 +1,202 @@
+:root {
+  --bg: #131313;
+  --panel: #2b2b2b;
+  --cream: #e9d9c0;
+  --red: #ba0000;
+  --purple: #6142d3;
+  --ink: #212121;
+  --serif: "IBM Plex Serif", Georgia, serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: #fff;
+  font-family: var(--serif);
+  font-size: 20px;
+  line-height: 30px;
+}
+
+a {
+  color: inherit;
+}
+
+/* The mockup is a 960px-wide canvas; everything is placed relative to it. */
+.page {
+  position: relative;
+  isolation: isolate;
+  /* keeps z-index: -1 shapes inside .page */
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 55px 0 131px;
+}
+
+/* ---------- header ---------- */
+.site-header {
+  position: relative;
+  margin-left: 154px;
+}
+
+.site-header::before {
+  /* red square */
+  content: "";
+  position: absolute;
+  top: 26px;
+  left: -46px;
+  width: 103px;
+  height: 103px;
+  background: var(--red);
+  z-index: -1;
+}
+
+.name {
+  width: fit-content;
+  height: 85px;
+  margin: 0;
+  padding: 0 7px;
+  background: var(--cream);
+  color: var(--ink);
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 85px;
+}
+
+.tag {
+  display: flex;
+  gap: 0.6em;
+  width: fit-content;
+  height: 45px;
+  margin-top: 19px;
+  padding: 0 14px;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--mono);
+  line-height: 45px;
+}
+
+.tag a {
+  text-decoration: none;
+}
+
+/* ---------- panel ---------- */
+.panel {
+  position: relative;
+  width: 704px;
+  min-height: 691px;
+  margin: 54px 0 0 142px;
+  padding: 144px 62px 0;
+  background: var(--panel);
+}
+
+.panel::before {
+  /* vertical cream bar */
+  content: "";
+  position: absolute;
+  left: -5.5px;
+  top: 773px;
+  width: 803px;
+  height: 45px;
+  background: var(--cream);
+  transform-origin: 0 0;
+  transform: rotate(-92deg);
+}
+
+.panel::after {
+  /* horizontal cream bar */
+  content: "";
+  position: absolute;
+  left: -80px;
+  top: 676px;
+  width: 850px;
+  height: 45px;
+  background: var(--cream);
+  transform-origin: 0 0;
+  transform: rotate(-2deg);
+}
+
+.avatar {
+  position: absolute;
+  top: 19px;
+  left: 0;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: var(--purple);
+}
+
+.label {
+  position: absolute;
+  top: 25.5px;
+  left: 126px;
+  width: 516.5px;
+  height: 82px;
+  margin: 0;
+  padding-left: 22px;
+  background: var(--cream);
+  color: var(--ink);
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 82px;
+  clip-path: polygon(0 0, 100% 27%, 100% 80%, 0 100%);
+}
+
+/* ---------- panel content ---------- */
+.panel h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.panel section,
+.panel p {
+  margin: 0 0 30px;
+}
+
+ul {
+  margin: 15px 0 0;
+  padding-left: 20px;
+  list-style: disc;
+}
+
+/* ---------- small screens (rough; refine as you go) ---------- */
+@media (max-width: 760px) {
+  .page {
+    padding: 24px 16px 48px;
+  }
+
+  .site-header {
+    margin-left: 0;
+  }
+
+  .site-header::before {
+    display: none;
+  }
+
+  .panel {
+    width: auto;
+    min-height: 0;
+    margin: 32px 0 0;
+    padding: 130px 20px 8px;
+  }
+
+  .panel::before,
+  .panel::after {
+    display: none;
+  }
+
+  .avatar {
+    left: 16px;
+  }
+
+  .label {
+    left: 132px;
+    right: 0;
+    width: auto;
+    font-size: 24px;
+  }
+}
