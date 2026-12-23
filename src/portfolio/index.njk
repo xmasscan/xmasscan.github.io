@@ -1,0 +1,12 @@
+{% for p in projects %}
+  <article class="card{% if p.writeup %} card--linked{% endif %}">
+    <ul class="tags">
+      <li class="tag tag--type">{{ p.type }}</li>
+      {% for t in p.tags %}<li class="tag">{{ t }}</li>{% endfor %}
+    </ul>
+    <h2>{% if p.writeup %}<a href="{{ p.writeup }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</h2>
+    <p class="meta">{{ p.meta }}</p>
+    <p>{{ p.summary }}</p>
+    {% if p.writeup %}<p class="status">Read write-up →</p>{% else %}<p class="status status--none">No write-up yet</p>{% endif %}
+  </article>
+{% endfor %}

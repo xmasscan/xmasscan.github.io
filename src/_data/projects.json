@@ -1,0 +1,14 @@
+[
+  {
+    "title": "WhisperWire",
+    "type": "Project",
+    "tags": [
+      "AI security",
+      "Python"
+    ],
+    "meta": "2026 · Co-built with a teammate",
+    "summary": "A gateway that inspects AI agent traffic for secrets, prompt injection, and tool tampering.",
+    "writeup": "/portfolio/whisperwire/",
+    "links": []
+  }
+]
