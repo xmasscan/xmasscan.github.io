@@ -1,12 +1,62 @@
-{% for p in projects %}
-  <article class="card{% if p.writeup %} card--linked{% endif %}">
-    <ul class="tags">
-      <li class="tag tag--type">{{ p.type }}</li>
-      {% for t in p.tags %}<li class="tag">{{ t }}</li>{% endfor %}
-    </ul>
-    <h2>{% if p.writeup %}<a href="{{ p.writeup }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</h2>
-    <p class="meta">{{ p.meta }}</p>
-    <p>{{ p.summary }}</p>
-    {% if p.writeup %}<p class="status">Read write-up →</p>{% else %}<p class="status status--none">No write-up yet</p>{% endif %}
-  </article>
-{% endfor %}
+---
+title: portfolio
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }} | michael hanif khan</title>
+  <meta name="description" content="Security research, tooling, and competition work by Michael Hanif Khan.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/portfolio.css">
+</head>
+<body class="folio">
+  <div class="shell">
+    <header class="banner">
+      <h1>michael hanif khan</h1>
+      <p>{{ title }}</p>
+    </header>
+
+    <div class="layout">
+      <nav class="sidenav" aria-label="Site">
+        <ul>
+          <li><a href="/">home</a></li>
+          <li><a href="/blog/">blog</a></li>
+          <li><a href="https://github.com/xmasscan">github</a></li>
+          <li><a href="https://linkedin.com/in/mkhan398">linkedin</a></li>
+        </ul>
+      </nav>
+
+      <main class="work">
+        <ul class="cards">
+        {% for p in projects %}
+          <li class="card{% if p.writeup %} card--linked{% endif %}{% if p.links | length %} card--has-links{% endif %}">
+            <div class="card-main">
+              {# The status floats right and must come before the title so a long title can drop below it. #}
+              {% if p.writeup %}
+                <span class="card-status" aria-hidden="true">write-up</span>
+              {% else %}
+                <span class="card-status card-status--none" aria-hidden="true">no write-up</span>
+              {% endif %}
+              <h2>{% if p.writeup %}<a href="{{ p.writeup }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</h2>
+              <p class="card-summary">{{ p.summary }}</p>
+              <p class="card-tags">{{ p.tags | join(" - ") }}</p>
+            </div>
+            <p class="card-date">{{ p.date }} | {{ p.type }}</p>
+            {% if p.links | length %}
+              <ul class="card-links">
+                {% for l in p.links %}<li><a href="{{ l.url }}">{{ l.label }} &nearr;</a></li>{% endfor %}
+              </ul>
+            {% endif %}
+          </li>
+        {% endfor %}
+        </ul>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

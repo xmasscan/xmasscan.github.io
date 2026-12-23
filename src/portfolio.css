@@ -1,0 +1,282 @@
+:root {
+  --typewriter: "Courier Prime", "Courier New", Courier, monospace;
+}
+
+body.folio {
+  font-family: var(--typewriter);
+  font-size: 20px;
+  line-height: 22px;
+}
+
+/* ---------- page shell ---------- */
+.shell {
+  position: relative;
+  isolation: isolate;
+  /* keeps the z-index: -1 spine inside .shell */
+  max-width: 960px;
+  margin: 0 auto;
+  padding-top: 53px;
+}
+
+.shell::before {
+  /* red spine; stretches with the page height */
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: 100px;
+  width: 100px;
+  background: var(--red);
+}
+
+/* ---------- banner ---------- */
+.banner {
+  height: 150px;
+  padding: 31px 0 0 100px;
+  background: var(--panel);
+}
+
+.banner h1 {
+  margin: 0;
+  font-size: 40px;
+  line-height: 44px;
+  font-weight: 400;
+}
+
+.banner p {
+  margin: 0;
+  font-size: 32px;
+  line-height: 36px;
+}
+
+/* ---------- nav + content ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: 227px minmax(0, 700px);
+  margin-top: 18px;
+}
+
+.sidenav {
+  position: relative;
+  z-index: 2;
+  /* nav buttons overlap the panel's left edge */
+  padding: 6px 0 0 43px;
+}
+
+.sidenav ul {
+  display: grid;
+  gap: 24px;
+  width: 215px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sidenav a {
+  display: grid;
+  place-items: center;
+  height: 45px;
+  background: var(--cream);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.sidenav a:hover {
+  background: #f1e4cd;
+}
+
+.sidenav a:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+/* ---------- cards panel ---------- */
+.work {
+  min-height: 859px;
+  /* matches the mockup; delete to let it shrink */
+  padding: 28px 35px 28px 65px;
+  background: var(--panel);
+}
+
+.cards {
+  display: grid;
+  gap: 30px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/*
+  Card layout: a grid with two rows.
+    row 1 (.card-main): status, title, summary, tags
+    row 2 (.card-date): pinned to the bottom of the card
+  The links column is absolutely positioned in the bottom-right corner.
+  Resting height is 200px: 13 + 36 + 20 + 44 + 16 + 22 + 10 + 22 + 17.
+*/
+.card {
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: 200px;
+  padding: 13px 14px 17px 21px;
+  background: var(--cream);
+  color: var(--ink);
+}
+
+.card-main {
+  display: flow-root;
+  /* contains the floated status */
+}
+
+/*
+  Title drop: the status floats top-right and the title is an inline-block.
+  An inline-block that can't fit beside a float moves down to just below it,
+  so a long title shifts by exactly the status's height (18px). Everything
+  after the title follows it in normal flow, so spacing stays identical.
+*/
+.card-status {
+  float: right;
+  margin-left: 12px;
+  /* minimum horizontal gap to the title */
+  font-size: 16px;
+  line-height: 18px;
+}
+
+.card-status--none {
+  opacity: 0.55;
+}
+
+.card h2 {
+  display: inline-block;
+  vertical-align: top;
+  max-width: 100%;
+  margin: 0;
+  font-size: 32px;
+  line-height: 36px;
+  font-weight: 400;
+}
+
+.card h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* stretch the title link over the whole card (avoids nested <a>) */
+.card h2 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.card--linked:hover {
+  background: #f1e4cd;
+}
+
+.card--linked h2 a:focus-visible::after {
+  outline: 3px solid var(--red);
+  outline-offset: 3px;
+}
+
+.card-summary {
+  margin: 20px 0 0;
+}
+
+.card-tags {
+  margin: 16px 0 0;
+}
+
+.card-date {
+  margin: 10px 0 0;
+}
+
+/* keep the left-hand lines clear of the links column */
+.card--has-links .card-tags,
+.card--has-links .card-date {
+  margin-right: 110px;
+}
+
+.card-links {
+  position: absolute;
+  right: 14px;
+  bottom: 10px;
+  z-index: 1;
+  /* stays clickable above the stretched title link */
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 16px;
+  line-height: 18px;
+  text-align: right;
+}
+
+.card-links a {
+  color: inherit;
+}
+
+/* ---------- small screens ---------- */
+@media (max-width: 760px) {
+  .shell {
+    padding-top: 24px;
+  }
+
+  .shell::before {
+    display: none;
+  }
+
+  .banner {
+    height: auto;
+    padding: 20px 20px 24px;
+  }
+
+  .banner h1 {
+    font-size: 28px;
+    line-height: 32px;
+  }
+
+  .banner p {
+    font-size: 22px;
+    line-height: 26px;
+  }
+
+  .layout {
+    display: block;
+    margin-top: 12px;
+  }
+
+  .sidenav {
+    padding: 0 16px;
+  }
+
+  .sidenav ul {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    width: auto;
+  }
+
+  .work {
+    min-height: 0;
+    margin-top: 12px;
+    padding: 16px;
+  }
+
+  .card {
+    padding: 14px 14px 14px 16px;
+  }
+
+  .card h2 {
+    font-size: 24px;
+    line-height: 28px;
+  }
+
+  .card--has-links .card-tags,
+  .card--has-links .card-date {
+    margin-right: 0;
+  }
+
+  .card-links {
+    position: static;
+    margin-top: 10px;
+    text-align: left;
+  }
+}

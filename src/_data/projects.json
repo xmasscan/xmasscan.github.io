@@ -1,14 +1,61 @@
 [
   {
+    "title": "EVSEFuzz",
+    "type": "Research",
+    "date": "2025 - 2026",
+    "tags": [
+      "fuzzing",
+      "python",
+      "ci/cd"
+    ],
+    "summary": "Protocol fuzzer for EV charging infrastructure. I built the plug-in architecture, attack modes, and logging.",
+    "writeup": "",
+    "links": [
+      {
+        "label": "paper",
+        "url": "https://arxiv.org/abs/2610.32902"
+      }
+    ]
+  },
+  {
     "title": "WhisperWire",
     "type": "Project",
+    "date": "2026",
     "tags": [
-      "AI security",
-      "Python"
+      "ai security",
+      "python"
     ],
-    "meta": "2026 · Co-built with a teammate",
-    "summary": "A gateway that inspects AI agent traffic for secrets, prompt injection, and tool tampering.",
+    "summary": "Co-built a gateway that inspects AI agent traffic for secrets, prompt injection, and tool tampering.",
     "writeup": "/portfolio/whisperwire/",
     "links": []
+  },
+  {
+    "title": "DOE CyberForce",
+    "type": "Competition",
+    "date": "2024 - 2026",
+    "tags": [
+      "hardening",
+      "incident response"
+    ],
+    "summary": "Defended a simulated network for three years; led web security and team training as 2025 captain.",
+    "writeup": "",
+    "links": []
+  },
+  {
+    "title": "Web Security Workshop",
+    "type": "Teaching",
+    "date": "Sep 2026",
+    "tags": [
+      "web security",
+      "python"
+    ],
+    "summary": "Wrote a vulnerable Flask app so students could exploit XSS and SQL injection. Live demonstrations of worms, client-side code injection, and counterattacks!",
+    "writeup": "",
+    "links": [
+      {
+        "label": "repo",
+        "url": "https://github.com/lugatuic/intro-to-websec-wicyslug"
+      }
+    ]
   }
 ]
