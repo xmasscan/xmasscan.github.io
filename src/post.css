@@ -1,0 +1,224 @@
+/*
+  Base layout (centered column, ~650px measure, 18px type, 1.6 line height,
+  tighter headings) follows "Better Motherfucking Website":
+  http://bettermotherfuckingwebsite.com/
+*/
+
+:root,
+:root[data-theme="dark"] {
+  --bg: #131313;
+  --fg: #ffffff;
+  --muted: #b8b8b8;
+  --rule: #3a3a3a;
+  --code-bg: #1f1f1f;
+  --focus: #7fb2c6;
+}
+
+:root[data-theme="light"] {
+  --bg: #ffffff;
+  --fg: #131313;
+  --muted: #4a4a4a;
+  --rule: #cfcfcf;
+  --code-bg: #efefef;
+  --focus: #1f5f78;
+}
+
+html {
+  background: var(--bg);
+}
+
+body {
+  margin: 40px auto;
+  max-width: 650px;
+  padding: 0 10px;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "IBM Plex Serif", Georgia, serif;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+}
+
+a {
+  color: var(--fg);
+  text-decoration: underline;
+}
+
+a:focus-visible,
+.theme-switch:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin: 2em 0;
+}
+
+/* ---------- top bar: back link + theme switch ---------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2em;
+}
+
+.theme-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--fg);
+  font: inherit;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.theme-switch__track {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  border: 2px solid var(--fg);
+  border-radius: 999px;
+}
+
+.theme-switch__thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--fg);
+  transition: transform 0.15s ease;
+}
+
+.theme-switch[aria-checked="true"] .theme-switch__thumb {
+  transform: translateX(20px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-switch__thumb {
+    transition: none;
+  }
+}
+
+/* ---------- post header ---------- */
+.post-head h1 {
+  margin: 0 0 0.2em;
+  font-size: 2em;
+}
+
+.subtitle {
+  margin: 0 0 0.6em;
+  color: var(--muted);
+  font-size: 1.25em;
+  line-height: 1.3;
+}
+
+.meta {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9em;
+}
+
+.abstract {
+  margin-top: 1.5em;
+}
+
+.abstract h2 {
+  margin: 0 0 0.2em;
+  font-size: 1em;
+  font-weight: 700;
+}
+
+.abstract p {
+  margin: 0;
+  white-space: pre-line;
+  /* blank lines in the abstract become paragraph breaks */
+}
+
+/* ---------- post content ---------- */
+.post-content h1 {
+  font-size: 1.6em;
+}
+
+.post-content h2 {
+  font-size: 1.35em;
+}
+
+.post-content h3 {
+  font-size: 1.15em;
+}
+
+.post-content img,
+.post-content video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.5em auto 0.5em;
+}
+
+.post-content figure {
+  margin: 1.5em 0;
+}
+
+.post-content figcaption {
+  color: var(--muted);
+  font-size: 0.9em;
+  font-style: italic;
+  text-align: center;
+}
+
+.post-content blockquote {
+  margin: 1.5em 0;
+  padding-left: 1em;
+  border-left: 4px solid var(--rule);
+  color: var(--muted);
+}
+
+.post-content code,
+.post-content pre {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.85em;
+}
+
+.post-content code {
+  padding: 0.1em 0.3em;
+  background: var(--code-bg);
+}
+
+.post-content pre {
+  overflow-x: auto;
+  padding: 1em;
+  background: var(--code-bg);
+  line-height: 1.4;
+}
+
+.post-content pre code {
+  padding: 0;
+  background: none;
+}
+
+.post-content table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+
+.post-content th,
+.post-content td {
+  padding: 0.3em 0.8em;
+  border: 1px solid var(--rule);
+  text-align: left;
+}

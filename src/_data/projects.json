@@ -26,8 +26,13 @@
       "python"
     ],
     "summary": "Co-built a gateway that inspects AI agent traffic for secrets, prompt injection, and tool tampering.",
-    "writeup": "/portfolio/whisperwire/",
-    "links": []
+    "writeup": "",
+    "links": [
+      {
+        "label": "repo",
+        "url": "https://github.com/ethvan/WhisperWire"
+      }
+    ]
   },
   {
     "title": "DOE CyberForce",

@@ -1,15 +1,74 @@
 <!doctype html>
-<html lang="en">
+<!--
+  Layout structure and base CSS follow "Better Motherfucking Website"
+  (http://bettermotherfuckingwebsite.com/). See /post.css for details.
+-->
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ title }}</title>
-  <link rel="stylesheet" href="/blog.css">
+  <meta name="author" content="Michael Hanif Khan">
+  <meta name="description" content="{{ (abstract or subtitle or title) | replace(r/\s+/g, " ") | trim | truncate(160) }}">
+  <title>{{ title }} | michael hanif khan</title>
+  <script>
+    /* apply the saved theme before first paint to avoid a flash */
+    try {
+      if (localStorage.getItem("theme") === "light") {
+        document.documentElement.dataset.theme = "light";
+      }
+    } catch (e) {}
+  </script>
+  <noscript><style>.theme-switch { display: none; }</style></noscript>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&family=IBM+Plex+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap">
+  <link rel="stylesheet" href="/post.css">
 </head>
 <body>
+  <div class="topbar">
+    <a class="back" href="/blog/">Back</a>
+    <button class="theme-switch" type="button" role="switch" aria-checked="false" aria-label="Light mode">
+      <span class="theme-switch__label" aria-hidden="true">light</span>
+      <span class="theme-switch__track" aria-hidden="true"><span class="theme-switch__thumb"></span></span>
+    </button>
+  </div>
+
   <article>
-    <h1>{{ title }}</h1>
-    {{ content | safe }}
+    <header class="post-head">
+      <h1>{{ title }}</h1>
+      {% if subtitle %}<p class="subtitle">{{ subtitle }}</p>{% endif %}
+      {% set postTagList = tags | postTags %}
+      <p class="meta"><time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time>{% if postTagList | length %} | {{ postTagList | join(", ") }}{% endif %}</p>
+      {% if abstract %}
+        <section class="abstract" aria-labelledby="abstract-heading">
+          <h2 id="abstract-heading">Abstract</h2>
+          <p>{{ abstract }}</p>
+        </section>
+      {% endif %}
+    </header>
+
+    <hr>
+
+    <div class="post-content">
+      {{ content | safe }}
+    </div>
   </article>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var button = document.querySelector(".theme-switch");
+      function sync() {
+        button.setAttribute("aria-checked", root.dataset.theme === "light" ? "true" : "false");
+      }
+      button.addEventListener("click", function () {
+        var next = root.dataset.theme === "light" ? "dark" : "light";
+        root.dataset.theme = next;
+        try { localStorage.setItem("theme", next); } catch (e) {}
+        sync();
+      });
+      sync();
+    })();
+  </script>
 </body>
 </html>
