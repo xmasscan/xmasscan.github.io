@@ -5,14 +5,49 @@ title: blog
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>{{ title }}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }} | michael hanif khan</title>
+  <meta name="description" content="Write-ups on security research, tooling, and competitions by Michael Hanif Khan.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Serif:wght@400;700&display=swap">
+  <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/blog.css">
 </head>
-<body>
-  <ul>
-  {% for post in collections.posts | reverse %}
-    <li><a href="{{ post.url }}">{{ post.data.title }}</a></li>
-  {% endfor %}
-  </ul>
+<body class="blog">
+  <div class="shell">
+    <div class="deco" aria-hidden="true">
+      <span class="deco-bar"></span>
+      <span class="deco-ring"></span>
+      <span class="deco-tri"></span>
+      <span class="deco-purple-a"></span>
+      <span class="deco-purple-b"></span>
+    </div>
+
+    <header class="banner">
+      <a class="site-name" href="/">michael hanif khan</a>
+    </header>
+
+    <nav class="topnav" aria-label="Site">
+      <ul>
+        <li><a href="/portfolio/">portfolio</a></li>
+        <li><a href="https://github.com/xmasscan">github</a></li>
+        <li><a href="https://linkedin.com/in/mkhan398">linkedin</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <h1 class="visually-hidden">{{ title }}</h1>
+      <ul class="posts">
+      {% for post in collections.posts | reverse %}
+        {% set tags = post.data.tags | postTags %}
+        <li class="post">
+          <h2><a href="{{ post.url }}">{{ post.data.title }}</a></h2>
+          <p class="post-meta">{{ post.date | readableDate }}{% if tags | length %} | {{ tags | join(", ") }}{% endif %}</p>
+        </li>
+      {% endfor %}
+      </ul>
+    </main>
+  </div>
 </body>
 </html>

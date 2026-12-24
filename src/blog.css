@@ -1,5 +1,243 @@
-@import "style.css";
+:root {
+  --slate: #36404a;
+  --steel: #588598;
+  --violet: #8500ba;
+  --mint: #00ba85;
+  --rule: #d9d9d9;
+}
 
-ul {
-  all: revert;
+/* the diagonal bar pokes past the 960px column; don't let it add a scrollbar */
+body.blog {
+  overflow-x: clip;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- page shell ---------- */
+.shell {
+  position: relative;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 54px 0 40px;
+}
+
+/* ---------- decorations (all positions are relative to the shell) ---------- */
+.deco {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.deco>span {
+  position: absolute;
+  display: block;
+}
+
+.deco-bar {
+  /* 45deg bar; its top end runs off the top of the page */
+  top: 0;
+  left: 0;
+  width: 444.052px;
+  height: 75px;
+  background: var(--steel);
+  transform-origin: 0 0;
+  transform: matrix(-0.707107, -0.707107, -0.707107, 0.707107, 1013.03, 260.992);
+}
+
+.deco-ring {
+  top: 28px;
+  left: 646px;
+  width: 90px;
+  height: 90px;
+  border: 15px solid var(--red);
+  border-radius: 50%;
+}
+
+.deco-tri {
+  top: 102.65px;
+  left: 584.2px;
+  width: 54.5px;
+  height: 37.95px;
+  background: var(--mint);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.deco-purple-a {
+  top: 142px;
+  left: 611px;
+  width: 200px;
+  height: 25px;
+  background: var(--violet);
+}
+
+.deco-purple-b {
+  top: 178px;
+  left: 711px;
+  width: 75px;
+  height: 25px;
+  background: var(--violet);
+}
+
+/* ---------- banner + nav ---------- */
+.banner {
+  width: 753px;
+  height: 100px;
+  margin-left: 58px;
+  padding: 20px 0 0 30px;
+  background: var(--slate);
+}
+
+.site-name {
+  color: #fff;
+  font-size: 32px;
+  line-height: 40px;
+  text-decoration: none;
+}
+
+.topnav {
+  position: relative;
+  margin: -20px 0 0 87px;
+  /* buttons straddle the banner's bottom edge */
+}
+
+.topnav ul {
+  display: flex;
+  gap: 30px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.topnav a {
+  display: grid;
+  place-items: center;
+  width: 140px;
+  height: 40px;
+  background: var(--steel);
+  color: #fff;
+  font-family: var(--mono);
+  font-size: 20px;
+  text-decoration: none;
+}
+
+.topnav a:hover {
+  background: #6a97aa;
+}
+
+.topnav a:focus-visible,
+.site-name:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+/* ---------- post list ---------- */
+.posts {
+  position: relative;
+  margin: 8px 0 0 65px;
+  padding: 24.5px 0 0 31px;
+  list-style: none;
+}
+
+.posts::before {
+  /* light bar down the left; grows with the list */
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 10px;
+  background: var(--rule);
+}
+
+.post+.post {
+  margin-top: 12.5px;
+}
+
+.post h2 {
+  margin: 0;
+  font-size: 32px;
+  line-height: 36px;
+  font-weight: 400;
+}
+
+.post h2 a {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.post h2 a:hover {
+  color: var(--steel);
+}
+
+.post h2 a:focus-visible {
+  outline: 3px solid var(--steel);
+  outline-offset: 3px;
+}
+
+.post-meta {
+  margin: 4.5px 0 0;
+  font-size: 18px;
+  line-height: 24px;
+}
+
+/* ---------- small screens ---------- */
+@media (max-width: 760px) {
+  .shell {
+    padding: 16px 0 32px;
+  }
+
+  .deco {
+    display: none;
+  }
+
+  .banner {
+    width: auto;
+    height: auto;
+    margin: 0 12px;
+    padding: 18px 20px 38px;
+  }
+
+  .site-name {
+    font-size: 26px;
+    line-height: 32px;
+  }
+
+  .topnav {
+    margin: -20px 12px 0;
+  }
+
+  .topnav ul {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .topnav li {
+    flex: 1 1 110px;
+  }
+
+  .topnav a {
+    width: auto;
+  }
+
+  .posts {
+    margin-left: 12px;
+    padding-left: 24px;
+  }
+
+  .post h2 {
+    font-size: 24px;
+    line-height: 30px;
+  }
+
+  .post-meta {
+    font-size: 16px;
+    line-height: 22px;
+  }
 }
