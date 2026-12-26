@@ -4,8 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "start": "eleventy --serve",
-    "build": "eleventy"
+    "build-ghpages": "npx @11ty/eleventy --pathprefix=/xmasscan.github.io/",
+    "start": "npx eleventy --serve"
   },
   "repository": {
     "type": "git",
