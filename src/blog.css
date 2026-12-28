@@ -160,6 +160,15 @@ body.blog {
   margin-top: 12.5px;
 }
 
+.post {
+  max-width: 715px;
+}
+
+.post h2 {
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
 .post h2 {
   margin: 0;
   font-size: 32px;
@@ -239,5 +248,10 @@ body.blog {
   .post-meta {
     font-size: 16px;
     line-height: 22px;
+  }
+
+  /* decorations hid on mobile, no need to limit width */
+  .post {
+    max-width: none;
   }
 }
